@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    /* Enforcing dark theme styles by default on body */
+    @apply bg-slate-900 text-gray-100 font-sans antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary hover:bg-indigo-600 text-white font-bold py-2 px-4 rounded-lg transition duration-300 shadow-lg shadow-indigo-500/30 transform hover:scale-105;
+  }
+
+  .card {
+    /* Using consistent dark colors */
+    @apply bg-slate-800 rounded-xl shadow-lg p-6 border border-slate-700/50 hover:border-slate-600 transition duration-300;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2 border border-slate-700 bg-slate-900/50 text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition duration-200 placeholder-slate-500;
+  }
+}
+
+/* Glassmorphism utilities for Dark Theme */
+.glass {
+  background: rgba(30, 41, 59, 0.7);
+  /* Slate-800 with opacity */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  /* Subtle white border */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
